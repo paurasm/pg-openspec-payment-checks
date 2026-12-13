@@ -19,6 +19,6 @@ VALUES
     ('PAY-1002', 'REFUND', 800.00, '2026-12-12 18:21:00+05:30', '2026-12-12'),
     ('PAY-1002', 'REFUND', 800.00, '2026-12-12 18:21:05+05:30', '2026-12-12'),
 
-    -- Bug 2: Debit before midnight IST, refund just after midnight IST.
-    ('PAY-1003', 'DEBIT',  300.00, '2026-12-12 23:59:55+05:30', '2026-12-12'),
-    ('PAY-1003', 'REFUND', 300.00, '2026-12-13 00:00:05+05:30', '2026-12-13');
+    -- Bug 2: Early-morning IST payment (2026-12-11 20:30:00 UTC) that shifts to Dec 11 on a UTC server if filtered without +05:30.
+    ('PAY-1003', 'DEBIT',  300.00, '2026-12-12 02:00:00+05:30', '2026-12-12'),
+    ('PAY-1003', 'REFUND', 300.00, '2026-12-12 02:05:00+05:30', '2026-12-12');
