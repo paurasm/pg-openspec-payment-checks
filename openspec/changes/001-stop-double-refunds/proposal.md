@@ -1,4 +1,4 @@
-# Proposal: Stop Double Refunds and Midnight Date Splits
+# Proposal: Stop Double Refunds and UTC Date Shifts
 
 - **OpenSpec Stage:** 1. Propose
 - **Real-World Actor (Owner):** Product Manager / Operations Lead
@@ -9,7 +9,7 @@
 
 ## Why
 1. A retry saved the same `REFUND` twice for `PAY-1002`, inflating daily refund totals.
-2. `PAY-1003` was debited just before midnight IST (`2026-12-12`) and refunded seconds after midnight IST (`2026-12-13`), splitting one payment across two daily reports.
+2. `PAY-1003` was saved at `2026-12-12 02:00:00+05:30` (`2026-12-11 20:30:00 UTC`); filtering without `+05:30` on a UTC database server shifts it into `2026-12-11`, and wrapping `saved_at` in `DATE(...)` skips indexes.
 
 ## What Changes
 - Block more than one `REFUND` row for the same `payment_ref`.
